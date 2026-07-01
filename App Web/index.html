@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App Web - Gestión de Productos</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- SECCIÓN DE LOGIN -->
+    <!-- ============================================ -->
+    <div id="loginContainer" class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="https://cdn-icons-png.flaticon.com/512/4226/4226805.png" alt="Logo" class="login-logo" />
+                <h1>🛒 App Web</h1>
+                <p>Sistema de Catálogo y Gestión de Productos</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">👤 Usuario (email)</label>
+                    <input type="email" id="username" placeholder="ejemplo@correo.com" required value="admin@appweb.com" />
+                </div>
+                <div class="form-group">
+                    <label for="password">🔒 Contraseña</label>
+                    <input type="password" id="password" placeholder="Ingresa tu contraseña" required value="admin123" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">🚀 Iniciar Sesión</button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+            <div class="login-footer">
+                <p>© 2026 App Web - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECCIÓN DEL DASHBOARD (oculta hasta login) -->
+    <!-- ============================================ -->
+    <div id="dashboardContainer" style="display: none;">
+        <!-- Navbar -->
+        <header class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4226/4226805.png" alt="App Web" class="brand-icon" />
+                    <h2>App Web</h2>
+                    <span class="brand-subtitle">Gestión de Productos</span>
+                </div>
+                <nav class="navbar-menu">
+                    <button class="nav-btn active" data-section="products">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1412/1412698.png" alt="Productos" class="nav-icon" />
+                        Productos
+                    </button>
+                    <button class="nav-btn" data-section="categories">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3251/3251863.png" alt="Categorías" class="nav-icon" />
+                        Categorías
+                    </button>
+                    <button class="nav-btn" data-section="reports">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Reportes" class="nav-icon" />
+                        Reportes
+                    </button>
+                </nav>
+                <div class="navbar-user">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User" class="user-icon" />
+                    <span id="userName">Usuario</span>
+                    <button id="logoutBtn" class="btn btn-danger btn-sm">🚪 Cerrar Sesión</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- SECCIÓN PRODUCTOS -->
+            <section id="productsSection" class="section active">
+                <div class="section-header">
+                    <div class="section-title">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1412/1412698.png" alt="Productos" class="section-icon" />
+                        <h2>Gestión de Productos</h2>
+                    </div>
+                    <button id="openProductModal" class="btn btn-primary">➕ Nuevo Producto</button>
+                </div>
+
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, código o categoría..." />
+                        <button id="searchBtn" class="btn btn-secondary">🔍 Buscar</button>
+                        <button id="clearSearchBtn" class="btn btn-outline">🧹 Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Los productos se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECCIÓN CATEGORÍAS -->
+            <section id="categoriesSection" class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3251/3251863.png" alt="Categorías" class="section-icon" />
+                        <h2>Gestión de Categorías</h2>
+                    </div>
+                    <button id="openCategoryModal" class="btn btn-primary">➕ Nueva Categoría</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <!-- Las categorías se cargan dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECCIÓN REPORTES -->
+            <section id="reportsSection" class="section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Reportes" class="section-icon" />
+                        <h2>Reportes de Inventario</h2>
+                    </div>
+                </div>
+                <div class="reports-container">
+                    <div class="report-card">
+                        <div class="report-card-header">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1573/1573633.png" alt="Resumen" class="report-icon" />
+                            <h3>📈 Resumen de Productos</h3>
+                        </div>
+                        <div class="report-stats">
+                            <div class="stat-item">
+                                <img src="https://cdn-icons-png.flaticon.com/512/1412/1412698.png" alt="Total" class="stat-icon" />
+                                <span class="stat-label">Total Productos:</span>
+                                <span id="totalProducts" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <img src="https://cdn-icons-png.flaticon.com/512/3251/3251863.png" alt="Categorías" class="stat-icon" />
+                                <span class="stat-label">Total Categorías:</span>
+                                <span id="totalCategories" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Sin stock" class="stat-icon" />
+                                <span class="stat-label">Productos sin stock:</span>
+                                <span id="outOfStock" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2784/2784473.png" alt="Valor" class="stat-icon" />
+                                <span class="stat-label">Valor total inventario:</span>
+                                <span id="totalInventoryValue" class="stat-value">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-card-header">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2821/2821637.png" alt="Generar" class="report-icon" />
+                            <h3>📄 Generar Reporte</h3>
+                        </div>
+                        <button id="generateReportBtn" class="btn btn-primary">📊 Generar Reporte Completo</button>
+                        <div id="reportOutput" class="report-output"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MODALES -->
+    <!-- ============================================ -->
+
+    <!-- Modal Producto -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <img src="https://cdn-icons-png.flaticon.com/512/1412/1412698.png" alt="Producto" class="modal-icon" />
+                <h2 id="productModalTitle">Nuevo Producto</h2>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId" />
+                <div class="form-group">
+                    <label for="productName">📝 Nombre *</label>
+                    <input type="text" id="productName" required placeholder="Nombre del producto" />
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">📄 Descripción</label>
+                    <textarea id="productDescription" rows="3" placeholder="Descripción del producto"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">🏷️ Categoría *</label>
+                    <select id="productCategory" required>
+                        <option value="">Seleccionar categoría</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">💰 Precio *</label>
+                        <input type="number" id="productPrice" step="0.01" required placeholder="0.00" />
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock">📦 Stock *</label>
+                        <input type="number" id="productStock" min="0" required placeholder="0" />
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn btn-outline" id="cancelProductModal">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Categoría -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <img src="https://cdn-icons-png.flaticon.com/512/3251/3251863.png" alt="Categoría" class="modal-icon" />
+                <h2 id="categoryModalTitle">Nueva Categoría</h2>
+            </div>
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId" />
+                <div class="form-group">
+                    <label for="categoryName">📝 Nombre *</label>
+                    <input type="text" id="categoryName" required placeholder="Nombre de la categoría" />
+                </div>
+                <div class="form-group">
+                    <label for="categoryDescription">📄 Descripción</label>
+                    <textarea id="categoryDescription" rows="3" placeholder="Descripción de la categoría"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Guardar</button>
+                    <button type="button" class="btn btn-outline" id="cancelCategoryModal">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
